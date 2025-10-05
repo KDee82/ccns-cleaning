@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Backups and temp
+bundle_backups/
+*.log
+
+# GitHub Actions artifacts
+*.zip
+
+# Node/npm (if present later)
+node_modules/
+.npmrc
+
+# Next build caches (if present)
+.next/
+out/
+
+# Local scripts (keep these, but ignore temp outputs)
+*.tmp

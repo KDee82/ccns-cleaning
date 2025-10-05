@@ -1,0 +1,36 @@
+name: Deploy to Hostinger via SFTP
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy via SFTP to Hostinger
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+        with:
+          server: ${{ secrets.HOSTINGER_HOST }}
+          port: ${{ secrets.HOSTINGER_PORT }} # e.g. 22
+          username: ${{ secrets.HOSTINGER_USERNAME }}
+          # Use one of the two auth methods below
+          # password: ${{ secrets.HOSTINGER_PASSWORD }}
+          # Or private key (recommended)
+          # ssh_private_key: ${{ secrets.HOSTINGER_SSH_KEY }}
+
+          local_path: .
+          remote_path: ${{ secrets.HOSTINGER_REMOTE_PATH }} # e.g. /home/u12345678/public_html
+          sftp_only: true
+          # Reduce noise and skip sensitive/irrelevant files
+          exclude: |
+            .git*
+            .github/**
+            bundle_backups/**
+            node_modules/**
+            .next/**
+            out/**
+            **/*.tmp
