@@ -18,6 +18,7 @@ jobs:
           port: ${{ secrets.HOSTINGER_PORT }}
           username: ${{ secrets.HOSTINGER_USERNAME }}
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          password: ${{ secrets.HOSTINGER_PASSWORD }}
           target: ${{ secrets.HOSTINGER_REMOTE_PATH }}
           source: "."
           overwrite: true
