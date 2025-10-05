@@ -15,15 +15,14 @@ jobs:
         uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
           server: ${{ secrets.HOSTINGER_HOST }}
-          port: ${{ secrets.HOSTINGER_PORT }} # e.g. 22
+          port: ${{ secrets.HOSTINGER_PORT }}
           username: ${{ secrets.HOSTINGER_USERNAME }}
-          # Use one of the two auth methods below
+          # Auth: use SSH key by default. If you prefer password auth, set HOSTINGER_PASSWORD and add the line below instead.
+          ssh_private_key: ${{ secrets.HOSTINGER_SSH_KEY }}
           # password: ${{ secrets.HOSTINGER_PASSWORD }}
-          # Or private key (recommended)
-          # ssh_private_key: ${{ secrets.HOSTINGER_SSH_KEY }}
 
           local_path: .
-          remote_path: ${{ secrets.HOSTINGER_REMOTE_PATH }} # e.g. /home/u12345678/public_html
+          remote_path: ${{ secrets.HOSTINGER_REMOTE_PATH }}
           sftp_only: true
           # Reduce noise and skip sensitive/irrelevant files
           exclude: |
