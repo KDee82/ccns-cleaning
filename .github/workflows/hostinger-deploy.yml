@@ -19,14 +19,6 @@ jobs:
           username: ${{ secrets.HOSTINGER_USERNAME }}
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
           target: ${{ secrets.HOSTINGER_REMOTE_PATH }}
-          source: |
-            .
-            !.git*
-            !.github/**
-            !bundle_backups/**
-            !node_modules/**
-            !.next/**
-            !out/**
-            !**/*.tmp
+          source: "."
           overwrite: true
           strip_components: 0
