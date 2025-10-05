@@ -11,25 +11,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy via SFTP to Hostinger
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+      - name: Deploy via SCP to Hostinger
+        uses: appleboy/scp-action@v0.1.7
         with:
-          server: ${{ secrets.HOSTINGER_HOST }}
+          host: ${{ secrets.HOSTINGER_HOST }}
           port: ${{ secrets.HOSTINGER_PORT }}
           username: ${{ secrets.HOSTINGER_USERNAME }}
-          # Auth: use SSH key by default. If you prefer password auth, set HOSTINGER_PASSWORD and add the line below instead.
-          ssh_private_key: ${{ secrets.HOSTINGER_SSH_KEY }}
-          # password: ${{ secrets.HOSTINGER_PASSWORD }}
-
-          local_path: .
-          remote_path: ${{ secrets.HOSTINGER_REMOTE_PATH }}
-          sftp_only: true
-          # Reduce noise and skip sensitive/irrelevant files
-          exclude: |
-            .git*
-            .github/**
-            bundle_backups/**
-            node_modules/**
-            .next/**
-            out/**
-            **/*.tmp
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          target: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+          source: |
+            .
+            !.git*
+            !.github/**
+            !bundle_backups/**
+            !node_modules/**
+            !.next/**
+            !out/**
+            !**/*.tmp
+          overwrite: true
+          strip_components: 0
