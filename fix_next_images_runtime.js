@@ -96,3 +96,37 @@
     init();
   }
 })();
+
+// Runtime shim to route Jacky API calls to Google Apps Script Web App
+(function(){
+  try{
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbzgnEZrpO4aJsBpQyeHQaNOR0q27kcLDTJQTBVjhck0Kjb-8Ltiu6kQJqWrUAnM9ACk/exec";
+    if(typeof window === 'undefined' || typeof window.fetch !== 'function') return;
+    var originalFetch = window.fetch.bind(window);
+
+    window.fetch = function(input, init){
+      try{
+        var url = (typeof input === 'string') ? input : (input && input.url) || '';
+        if(url && url.indexOf('/api/jacky/') === 0){
+          var op = (url.indexOf('/submit-quote') !== -1) ? 'submit-quote' : 'chat';
+          var fullUrl = GAS_URL + '?op=' + op;
+
+          var newInit = Object.assign({}, init || {});
+          // Keep it a simple request to avoid preflight
+          var headers = new Headers();
+          headers.set('Content-Type', 'text/plain');
+          newInit.headers = headers;
+          newInit.method = 'POST';
+
+          if(newInit.body && typeof newInit.body !== 'string'){
+            try { newInit.body = JSON.stringify(newInit.body); } catch(_){}
+          }
+          return originalFetch(fullUrl, newInit);
+        }
+      }catch(err){
+        try { console.warn('Jacky GAS shim error:', err); } catch(_){ }
+      }
+      return originalFetch(input, init);
+    };
+  }catch(_){ /* ignore */ }
+})();
