@@ -1,0 +1,18 @@
+# Redirect Next.js optimizer image URLs to the original static files
+# Example: /_next/image?url=%2Fimages%2Fphoto.jpg&w=1200&q=75 -> /images/photo.jpg
+RewriteEngine On
+
+# If path is /_next/image and it has a url= param, 302-redirect the browser to that URL
+RewriteCond %{REQUEST_URI} ^/_next/image$ [NC]
+RewriteCond %{QUERY_STRING} (?:^|&)url=([^&]+) [NC]
+RewriteRule ^ %{REQUEST_SCHEME}://%{HTTP_HOST}%1 [R=302,NE,L]
+
+# Optional: cache images aggressively (adjust as needed)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png  "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/gif  "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
